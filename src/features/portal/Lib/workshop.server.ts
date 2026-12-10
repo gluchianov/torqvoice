@@ -84,6 +84,12 @@ export const loadPortalWorkshop = cache(
     const line = workshopHoursLine(hoursNow)
     const phone = setting(SETTING_KEYS.WORKSHOP_PHONE)
     const address = setting(SETTING_KEYS.WORKSHOP_ADDRESS)
+    // Google Maps follows a workshop by name better than by a bare address:
+    // it lands on the workshop's own pin. The address follows on one line,
+    // so a workshop with no pin of its own still gets a route.
+    const destination = address
+      ? [name, address.replace(/\s*\n\s*/g, ', ')].filter(Boolean).join(', ')
+      : null
 
     return {
       name,
@@ -92,8 +98,8 @@ export const loadPortalWorkshop = cache(
       phoneHref: phone ? `tel:${phone.replace(/[^\d+]/g, '')}` : null,
       email: setting(SETTING_KEYS.WORKSHOP_EMAIL),
       address,
-      directionsUrl: address
-        ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address)}`
+      directionsUrl: destination
+        ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}`
         : null,
       ...hoursNow,
       openLine: line.time
