@@ -1,7 +1,8 @@
+import { MapPin } from 'lucide-react'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { PortalWorkshopMark } from '../../PortalWorkshopMark'
 import { portalWeekLines } from '../../SignIn/weekLines'
-import { PortalSectionLabel, PortalStatusDot } from '../../Ui'
+import { PortalLinkButton, PortalSectionLabel, PortalStatusDot } from '../../Ui'
 import type { PortalSignInProps } from '../types'
 
 /**
@@ -47,25 +48,24 @@ export async function SignIn({
               {workshop.openLine}
             </p>
           </div>
-          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-            <h1 className="p-display text-[40px] leading-none tracking-[-0.03em] sm:text-[52px] xl:text-[64px]">
-              {workshop.name}
-            </h1>
-            {workshop.directionsUrl && (
-              <a
-                href={workshop.directionsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-link p-link--block text-[15px] sm:text-base"
-              >
-                {t('directions')}
-              </a>
-            )}
-          </div>
+          <h1 className="p-display text-[40px] leading-none tracking-[-0.03em] sm:text-[52px] xl:text-[64px]">
+            {workshop.name}
+          </h1>
           {description && (
             <p className="p-muted max-w-[520px] whitespace-pre-line text-base leading-[1.45] sm:text-lg">
               {description}
             </p>
+          )}
+          {workshop.directionsUrl && (
+            <PortalLinkButton
+              variant="hero"
+              href={workshop.directionsUrl}
+              external
+              className="gap-2 self-start"
+            >
+              <MapPin className="h-4 w-4 shrink-0" aria-hidden />
+              {t('directions')}
+            </PortalLinkButton>
           )}
         </div>
       </header>
