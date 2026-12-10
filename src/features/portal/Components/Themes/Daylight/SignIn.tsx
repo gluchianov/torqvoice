@@ -48,24 +48,26 @@ export async function SignIn({
               {workshop.openLine}
             </p>
           </div>
-          <h1 className="p-display text-[40px] leading-none tracking-[-0.03em] sm:text-[52px] xl:text-[64px]">
-            {workshop.name}
-          </h1>
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+            <h1 className="p-display min-w-0 text-[40px] leading-none tracking-[-0.03em] sm:text-[52px] xl:text-[64px]">
+              {workshop.name}
+            </h1>
+            {workshop.directionsUrl && (
+              <PortalLinkButton
+                variant="hero"
+                href={workshop.directionsUrl}
+                external
+                className="shrink-0 gap-2"
+              >
+                <MapPin className="h-4 w-4 shrink-0" aria-hidden />
+                {t('directions')}
+              </PortalLinkButton>
+            )}
+          </div>
           {description && (
             <p className="p-muted max-w-[520px] whitespace-pre-line text-base leading-[1.45] sm:text-lg">
               {description}
             </p>
-          )}
-          {workshop.directionsUrl && (
-            <PortalLinkButton
-              variant="hero"
-              href={workshop.directionsUrl}
-              external
-              className="gap-2 self-start"
-            >
-              <MapPin className="h-4 w-4 shrink-0" aria-hidden />
-              {t('directions')}
-            </PortalLinkButton>
           )}
         </div>
       </header>
