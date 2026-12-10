@@ -47,9 +47,21 @@ export async function SignIn({
               {workshop.openLine}
             </p>
           </div>
-          <h1 className="p-display text-[40px] leading-none tracking-[-0.03em] sm:text-[52px] xl:text-[64px]">
-            {workshop.name}
-          </h1>
+          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+            <h1 className="p-display text-[40px] leading-none tracking-[-0.03em] sm:text-[52px] xl:text-[64px]">
+              {workshop.name}
+            </h1>
+            {workshop.directionsUrl && (
+              <a
+                href={workshop.directionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-link p-link--block text-[15px] sm:text-base"
+              >
+                {t('directions')}
+              </a>
+            )}
+          </div>
           {description && (
             <p className="p-muted max-w-[520px] whitespace-pre-line text-base leading-[1.45] sm:text-lg">
               {description}
@@ -93,16 +105,6 @@ export async function SignIn({
               <div className="flex flex-col gap-1.5">
                 <PortalSectionLabel className="text-xs">{t('findUs')}</PortalSectionLabel>
                 <p className="whitespace-pre-line text-[15px] leading-[1.6]">{workshop.address}</p>
-                {workshop.directionsUrl && (
-                  <a
-                    href={workshop.directionsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-link p-link--block self-start text-[15px]"
-                  >
-                    {t('directions')}
-                  </a>
-                )}
               </div>
             )}
             {(workshop.phone || workshop.email) && (
